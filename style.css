@@ -1,0 +1,29 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+    margin: 10px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 24px;
+    color: black;
+}
+
+canvas {
+    width: 100%;
+    height: 300px;
+    border: 2px solid black;
+    background-color: white;
+    box-sizing: border-box;
+    /* stops the page from scrolling while signing */
+    touch-action: none;
+}
+
+button {
+    margin-top: 10px;
+    font-size: 20px;
+    padding: 10px 30px;
+    background-color: lightgray;
+    border: 1px solid black;
+}
