@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน้าครูประจำชั้น</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html">กลับหน้าหลัก</a>
+
+    <h1>หน้าครูประจำชั้น</h1>
+    <p>กดปุ่ม "เซ็นอนุมัติ" เพื่อเซ็นชื่ออนุญาตให้นักเรียนออกนอกโรงเรียน</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>เลขที่</th>
+                <th>ชื่อ - นามสกุล</th>
+                <th>สถานะ</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody id="studentTable"></tbody>
+    </table>
+
+    <!-- signature box, hidden until a button is pressed -->
+    <div id="signBox" class="box">
+        <h2>เซ็นอนุมัติให้ <span id="signName"></span></h2>
+
+        <canvas id="signatureCanvas"></canvas>
+
+        <br>
+
+        <button id="clearButton">ล้าง</button>
+        <button id="saveButton">บันทึก</button>
+        <button id="cancelButton">ยกเลิก</button>
+    </div>
+
+    <script src="students.js"></script>
+    <script src="teacher.js"></script>
+</body>
+</html>

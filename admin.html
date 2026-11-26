@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน้าฝ่ายบริหาร</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html">กลับหน้าหลัก</a>
+
+    <h1>หน้าฝ่ายบริหาร / ฝ่ายปกครอง</h1>
+    <p>กดปุ่ม "ดูรายละเอียด" เพื่อตรวจสอบลายเซ็นของครูประจำชั้น</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>เลขที่</th>
+                <th>ชื่อ - นามสกุล</th>
+                <th>สถานะ</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody id="studentTable"></tbody>
+    </table>
+
+    <!-- detail box, hidden until a button is pressed -->
+    <div id="viewBox" class="box">
+        <h2><span id="viewName"></span></h2>
+
+        <p id="viewMessage"></p>
+        <img id="signatureImage" alt="ลายเซ็นครูประจำชั้น">
+
+        <br>
+
+        <button id="closeButton">ปิด</button>
+    </div>
+
+    <script src="students.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

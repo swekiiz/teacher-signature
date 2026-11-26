@@ -1,18 +1,70 @@
 body {
-    font-family: Arial, sans-serif;
+    font-family: Tahoma, sans-serif;
     background-color: white;
     margin: 10px;
-    text-align: center;
 }
 
 h1 {
     font-size: 24px;
-    color: black;
+}
+
+h2 {
+    font-size: 18px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid black;
+    padding: 6px;
+    text-align: left;
+}
+
+th {
+    background-color: lightgray;
+}
+
+button {
+    font-size: 16px;
+    padding: 6px 12px;
+    margin-top: 5px;
+    background-color: lightgray;
+    border: 1px solid black;
+}
+
+.approved {
+    color: green;
+    font-weight: bold;
+}
+
+.not-approved {
+    color: red;
+}
+
+.menu {
+    font-size: 20px;
+}
+
+/* the popup box for signing / viewing */
+.box {
+    display: none;
+    position: fixed;
+    top: 20px;
+    left: 10px;
+    right: 10px;
+    max-width: 600px;
+    margin: auto;
+    padding: 10px;
+    background-color: white;
+    border: 2px solid black;
 }
 
 canvas {
     width: 100%;
-    height: 300px;
+    height: 250px;
     border: 2px solid black;
     background-color: white;
     box-sizing: border-box;
@@ -20,10 +72,7 @@ canvas {
     touch-action: none;
 }
 
-button {
-    margin-top: 10px;
-    font-size: 20px;
-    padding: 10px 30px;
-    background-color: lightgray;
-    border: 1px solid black;
+#signatureImage {
+    width: 100%;
+    border: 1px solid gray;
 }
