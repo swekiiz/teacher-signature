@@ -10,18 +10,41 @@ function showTable() {
     var html = "";
     for (var i = 0; i < students.length; i++) {
         html += "<tr>";
-        html += "<td>" + (i + 1) + "</td>";
-        html += "<td>" + students[i] + "</td>";
+        html += "<td>" + students[i].number + "</td>";
+        html += "<td>" + students[i].name + "</td>";
         html += "<td>" + getStatus(i) + "</td>";
         html += '<td><button onclick="openSignBox(' + i + ')">เซ็นอนุมัติ</button></td>';
         html += "</tr>";
     }
     document.getElementById("studentTable").innerHTML = html;
+    showNotifications();
+}
+
+// one box for each student who asked to leave and is not signed yet
+function showNotifications() {
+    var html = "";
+    var count = 0;
+    for (var i = 0; i < students.length; i++) {
+        if (getRequest(i) && !getSignature(i)) {
+            count++;
+            html += '<div class="notification">';
+            html += "<b>" + students[i].name + "</b> ";
+            html += "ชั้น " + students[i].room + " เลขที่ " + students[i].number + " ขอออกนอกโรงเรียน<br>";
+            html += getRequestHtml(i) + "<br>";
+            html += '<button onclick="openSignBox(' + i + ')">เซ็นอนุมัติ</button>';
+            html += "</div>";
+        }
+    }
+    if (count > 0) {
+        html = "<h2>แจ้งเตือน: มีคำขอใหม่ " + count + " รายการ</h2>" + html;
+    }
+    document.getElementById("notifications").innerHTML = html;
 }
 
 function openSignBox(index) {
     currentStudent = index;
-    document.getElementById("signName").textContent = students[index];
+    document.getElementById("signName").textContent = students[index].name;
+    document.getElementById("signRequest").innerHTML = getRequestHtml(index);
     signBox.style.display = "block";
     resizeCanvas();
 }
@@ -106,7 +129,7 @@ document.getElementById("saveButton").addEventListener("click", function () {
         return;
     }
     // turn the drawing into a picture and keep it in the browser
-    localStorage.setItem("signature_" + currentStudent, canvas.toDataURL());
+    saveSignature(currentStudent, canvas.toDataURL());
     closeSignBox();
     showTable();
 });
@@ -122,3 +145,14 @@ window.addEventListener("resize", function () {
 });
 
 showTable();
+
+// update the page when another tab changes something
+window.addEventListener("storage", function (e) {
+    showTable();
+
+    // the teacher must not sign for a request that was just replaced
+    if (signBox.style.display == "block" && e.key == getRequestKey(currentStudent)) {
+        closeSignBox();
+        alert("นักเรียนส่งคำขอใหม่ กรุณาตรวจสอบก่อนเซ็นอีกครั้ง");
+    }
+});

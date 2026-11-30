@@ -12,6 +12,9 @@
     <h1>หน้าครูประจำชั้น</h1>
     <p>กดปุ่ม "เซ็นอนุมัติ" เพื่อเซ็นชื่ออนุญาตให้นักเรียนออกนอกโรงเรียน</p>
 
+    <!-- requests from students that are not signed yet -->
+    <div id="notifications"></div>
+
     <table>
         <thead>
             <tr>
@@ -27,6 +30,8 @@
     <!-- signature box, hidden until a button is pressed -->
     <div id="signBox" class="box">
         <h2>เซ็นอนุมัติให้ <span id="signName"></span></h2>
+
+        <p id="signRequest"></p>
 
         <canvas id="signatureCanvas"></canvas>
 

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน้านักเรียน</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.html">กลับหน้าหลัก</a>
+
+    <h1>หน้านักเรียน</h1>
+    <p>กดปุ่ม "ขอออกนอกโรงเรียน" เพื่อส่งคำขอถึงครูที่ปรึกษา หรือกดปุ่ม "ดูรายละเอียด" เพื่อดูลายเซ็นของครู</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>เลขที่</th>
+                <th>ชื่อ - นามสกุล</th>
+                <th>สถานะ</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody id="studentTable"></tbody>
+    </table>
+
+    <!-- detail box, hidden until a button is pressed -->
+    <div id="viewBox" class="box">
+        <h2><span id="viewName"></span></h2>
+
+        <p id="viewMessage"></p>
+        <img id="signatureImage" alt="ลายเซ็นครูประจำชั้น">
+
+        <br>
+
+        <button id="closeButton">ปิด</button>
+    </div>
+
+    <!-- request form, hidden until a button is pressed -->
+    <div id="requestBox" class="box">
+        <h2>ขอออกนอกโรงเรียน: <span id="requestName"></span></h2>
+
+        <form id="requestForm">
+            <label for="reasonInput">เหตุผลที่ขอออก</label>
+            <textarea id="reasonInput" rows="3" maxlength="300"></textarea>
+
+            <label for="guardianInput">ชื่อผู้ปกครอง</label>
+            <input id="guardianInput" type="text" maxlength="100">
+
+            <button type="submit">ส่งคำขอ</button>
+            <button type="button" id="cancelRequestButton">ยกเลิก</button>
+        </form>
+    </div>
+
+    <script src="students.js"></script>
+    <script src="view.js"></script>
+    <script src="student.js"></script>
+</body>
+</html>
